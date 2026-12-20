@@ -37,10 +37,24 @@
 // src/components/layout/header/mobile-menu/use-mobile-menu-config.tsx
 
 import { observer } from 'mobx-react-lite';
+import { MenuItem, Text } from '@deriv-com/ui';
+import { useTranslations } from '@deriv-com/translations';
+import { isPreviewMode, PREVIEW_BASE_PATH } from '@/utils/is-preview-mode';
 
 export const MenuItems = observer(() => {
-    // No menu items by default - add your custom menu items here
-    return null;
+    const { localize } = useTranslations();
+    const dtraderPath = isPreviewMode() ? `${PREVIEW_BASE_PATH}/manual-trade` : '/manual-trade';
+
+    return (
+        <MenuItem
+            as='a'
+            className='app-header__menu'
+            href={dtraderPath}
+            leftComponent={<span aria-hidden='true' className='marketace-dtrader-menu-mark'>↗</span>}
+        >
+            <Text>{localize('DTrader preview')}</Text>
+        </MenuItem>
+    );
 });
 
 export const TradershubLink = observer(() => {

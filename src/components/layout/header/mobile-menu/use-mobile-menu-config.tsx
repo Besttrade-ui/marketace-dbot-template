@@ -4,6 +4,7 @@ import RootStore from '@/stores/root-store';
 import { LegacyLogout1pxIcon, LegacyTheme1pxIcon } from '@deriv/quill-icons/Legacy';
 import { useTranslations } from '@deriv-com/translations';
 import { ToggleSwitch } from '@deriv-com/ui';
+import { isPreviewMode, PREVIEW_BASE_PATH } from '@/utils/is-preview-mode';
 
 export type TSubmenuSection = 'accountSettings' | 'cashier' | 'reports';
 
@@ -21,6 +22,13 @@ type TMenuConfig = {
     isActive?: boolean;
 }[];
 
+const DTraderMenuIcon = ({ className, height = 16, width = 16 }: { className?: string; height?: number; width?: number }) => (
+    <svg aria-hidden='true' className={className} height={height} viewBox='0 0 16 16' width={width}>
+        <path d='M2 12.5 5.2 9.3l2.1 1.8L13.8 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' />
+        <path d='M10.5 4h3.3v3.3' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' />
+    </svg>
+);
+
 const useMobileMenuConfig = (
     client?: RootStore['client'],
     onLogout?: () => void,
@@ -28,6 +36,7 @@ const useMobileMenuConfig = (
 ) => {
     const { localize } = useTranslations();
     const { is_dark_mode_on, toggleTheme } = useThemeSwitcher();
+    const dtraderPath = isPreviewMode() ? `${PREVIEW_BASE_PATH}/manual-trade` : '/manual-trade';
 
     const menuConfig = useMemo((): TMenuConfig[] => {
 
@@ -49,6 +58,14 @@ const useMobileMenuConfig = (
                 //
                 // For desktop menu items, see:
                 // src/components/layout/header/header-config.tsx
+
+                {
+                    as: 'a',
+                    label: localize('DTrader preview'),
+                    LeftComponent: DTraderMenuIcon,
+                    href: dtraderPath,
+                    isActive: window.location.pathname === dtraderPath,
+                },
 
                 // Conditionally include theme toggle based on brand config
                 enableThemeToggle && {
@@ -75,6 +92,7 @@ const useMobileMenuConfig = (
         is_dark_mode_on,
         toggleTheme,
         localize,
+        dtraderPath,
         enableThemeToggle, // [AI] Added to recalculate menu when theme toggle config changes
     ]);
 

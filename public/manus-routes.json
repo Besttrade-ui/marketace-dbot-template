@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "path": "/", "title": "Marketace Bot" },
+    { "path": "/preview", "title": "Bot Preview" },
+    { "path": "/manual-trade", "title": "DTrader Preview" }
+  ]
+}
