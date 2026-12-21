@@ -55,6 +55,32 @@ const formatPrice = (value?: number) =>
 const formatTickTime = (epoch: number) =>
     new Date(epoch * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
+const DigitFamilyIcon = ({ family }: { family: string }) => {
+    if (family === 'Even / Odd') {
+        return (
+            <span className='dtrader-digit-family-icons' aria-hidden='true'>
+                <svg className='is-even-icon' viewBox='0 0 24 24'><rect x='3' y='3' width='7' height='7' rx='1' /><rect x='14' y='3' width='7' height='7' rx='1' /><rect x='3' y='14' width='7' height='7' rx='1' /><rect x='14' y='14' width='7' height='7' rx='1' /></svg>
+                <svg className='is-odd-icon' viewBox='0 0 24 24'><path d='m12 3-4 7h8l-4-7ZM6 13l-4 7h8l-4-7Zm12 0-4 7h8l-4-7Z' /></svg>
+            </span>
+        );
+    }
+    if (family === 'Over / Under') {
+        return <svg className='dtrader-digit-family-icon is-line-icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 19V5m0 0L3 9m4-4 4 4m6 6v4m0 0-4-4m4 4 4-4' /></svg>;
+    }
+    return <span className='dtrader-digit-family-icon dtrader-digit-family-icon--match' aria-hidden='true'>=≠</span>;
+};
+
+const DigitOutcomeIcon = ({ label }: { label: string }) => {
+    const normalized = label.toLowerCase();
+    if (normalized === 'even') return <svg className='is-even-icon' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='3' width='7' height='7' rx='1' /><rect x='14' y='3' width='7' height='7' rx='1' /><rect x='3' y='14' width='7' height='7' rx='1' /><rect x='14' y='14' width='7' height='7' rx='1' /></svg>;
+    if (normalized === 'odd') return <svg className='is-odd-icon' viewBox='0 0 24 24' aria-hidden='true'><path d='m12 2-4 7h8l-4-7ZM6 12l-4 7h8l-4-7Zm12 0-4 7h8l-4-7Z' /></svg>;
+    if (['over', 'higher', 'rise', 'up'].includes(normalized)) return <svg className='is-line-icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 20V4m0 0-6 6m6-6 6 6' /></svg>;
+    if (['under', 'lower', 'fall', 'down'].includes(normalized)) return <svg className='is-line-icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4v16m0 0 6-6m-6 6-6-6' /></svg>;
+    if (normalized === 'matches') return <svg className='is-line-icon' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 8h14M5 16h14' /></svg>;
+    if (normalized === 'differs') return <svg className='is-line-icon' viewBox='0 0 24 24' aria-hidden='true'><path d='m6 6 12 12M18 6 6 18' /></svg>;
+    return null;
+};
+
 const DTraderPage = () => {
     const [markets, setMarkets] = useState<ReturnType<typeof normalizeActiveSymbols>>([]);
     const [selectedSymbol, setSelectedSymbol] = useState('R_100');
@@ -379,6 +405,8 @@ const DTraderPage = () => {
     const isFamilyAvailable = (types: readonly string[]) => !contractsLoaded || types.some(type => contractTypes.includes(type));
 
     const handleContractFamilyChange = (nextFamily: string) => {
+        const currentFamilyIsDigit = CONTRACT_FAMILIES.find(family => family.label === contractFamily)?.types.some(type => type.startsWith('DIGIT')) ?? false;
+        const nextFamilyIsDigit = CONTRACT_FAMILIES.find(family => family.label === nextFamily)?.types.some(type => type.startsWith('DIGIT')) ?? false;
         setContractFamily(nextFamily);
         stopLiveProposal();
         setBarrier('');
@@ -388,6 +416,7 @@ const DTraderPage = () => {
         setProposalContractType(CONTRACT_FAMILIES.find(family => family.label === nextFamily)?.types[0] ?? 'ONETOUCH');
         setPredictionThreshold('');
         setAccumulatorStatsOpen(false);
+        if (nextFamilyIsDigit && !currentFamilyIsDigit) setDuration('1');
         if (nextFamily === 'Accumulators') {
             setChartType('area');
             setChartInterval(0);
@@ -456,7 +485,7 @@ const DTraderPage = () => {
     };
 
     return (
-        <main className='dtrader-page'>
+        <main className={`dtrader-page${isDigitContract ? ' is-digit-contract' : ''}`}>
             <div className='dtrader-page__topline'>
                 <div>
                     <div className='dtrader-breadcrumb'><span>MARKETACE</span><span className='dtrader-breadcrumb__divider'>/</span><span>DTRADER</span></div>
@@ -466,7 +495,7 @@ const DTraderPage = () => {
                 <div className='dtrader-preview-pill'><span aria-hidden='true' />Preview only · trading disabled</div>
             </div>
 
-            <section className='dtrader-contract-picker' aria-label='Choose a contract type'>
+            <section className={`dtrader-contract-picker${isDigitContract ? ' is-digit-mode' : ''}`} aria-label='Choose a contract type'>
                 <div className='dtrader-contract-picker__head'><span>Contract type</span><small>{contractStatus}</small></div>
                 <div className='dtrader-contract-picker__pills' role='radiogroup' aria-label='Contract type'>
                     {CONTRACT_FAMILIES.map(contract => {
@@ -501,10 +530,16 @@ const DTraderPage = () => {
                     <section className='dtrader-card dtrader-market-card dtrader-market-data-card' aria-label='Market'>
                         <div className='dtrader-market-head'>
                             <label className='dtrader-field dtrader-market-select'>
-                                <span>Market</span>
-                                <select value={selectedSymbol} onChange={event => setSelectedSymbol(event.target.value)} aria-label='Select market'>
-                                    {markets.length ? markets.map(market => <option key={market.symbol} value={market.symbol}>{market.displayName} · {market.symbol}</option>) : <option value='R_100'>Volatility 100 Index · R_100</option>}
-                                </select>
+                                <span className='dtrader-market-select__icon' aria-hidden='true'>
+                                    <span>{selectedSymbol.match(/\d+/)?.[0] ?? 'V'}</span>
+                                    <svg viewBox='0 0 24 24'><path d='M4 19V9m5 10V5m5 14v-7m5 7V3' /></svg>
+                                </span>
+                                <span className='dtrader-market-select__content'>
+                                    <span className='dtrader-market-select__label'>Market</span>
+                                    <select value={selectedSymbol} onChange={event => setSelectedSymbol(event.target.value)} aria-label='Select market'>
+                                        {markets.length ? markets.map(market => <option key={market.symbol} value={market.symbol}>{market.displayName} · {market.symbol}</option>) : <option value='R_100'>Volatility 100 Index · R_100</option>}
+                                    </select>
+                                </span>
                             </label>
                             <div className={`dtrader-feed-status is-${feedStatus}`}><span />{feedLabel}</div>
                         </div>
@@ -628,6 +663,19 @@ const DTraderPage = () => {
                     <section className='dtrader-card dtrader-ticket'>
                         <div className='dtrader-ticket__heading'><div><span className='dtrader-eyebrow'>ORDER TICKET</span><h2>Set up a contract</h2></div><span className='dtrader-ticket__lock' aria-label='Trading disabled'>LOCKED</span></div>
                         <form onSubmit={preventSubmit}>
+                            {isDigitContract && (
+                                <section className='dtrader-mobile-digit-contract' aria-label='Contract type'>
+                                    <label className='dtrader-mobile-digit-contract__select'>
+                                        <DigitFamilyIcon family={contractFamily} />
+                                        <select value={contractFamily} onChange={event => handleContractFamilyChange(event.target.value)} aria-label='Select contract type'>
+                                            {CONTRACT_FAMILIES.map(contract => (
+                                                <option key={contract.label} value={contract.label} disabled={!isFamilyAvailable(contract.types) && contract.label !== contractFamily}>{contract.label}</option>
+                                            ))}
+                                        </select>
+                                        <svg className='dtrader-mobile-digit-contract__chevron' viewBox='0 0 24 24' aria-hidden='true'><path d='m9 5 7 7-7 7' /></svg>
+                                    </label>
+                                </section>
+                            )}
                             {isAccumulator && (
                                 <div className='dtrader-buy-row is-single dtrader-accumulator-buy'>
                                     <button type='button' className='dtrader-button dtrader-button--outcome-primary' disabled title='Trading is disabled in this preview'>Buy Accumulator</button>
@@ -677,15 +725,23 @@ const DTraderPage = () => {
                             )}
 
                             <div className='dtrader-form-row'>
-                                <label className='dtrader-field'><span>Stake</span><div className='dtrader-input-with-suffix'><input type='number' min='0.35' step='0.01' value={stake} onChange={event => { setStake(event.target.value); stopLiveProposal(); }} /><span>USD</span></div></label>
-                                <label className='dtrader-field'>
-                                    <span>Duration</span>
-                                    <div className='dtrader-input-with-suffix'>
-                                        <input type='number' min='1' max={isAccumulator ? ACCUMULATOR_MAX_TICKS : undefined} step='1' value={duration} onChange={event => handleDurationChange(event.target.value)} />
-                                        {isAccumulator ? <span>Ticks</span> : (
-                                            <select value={durationUnit} onChange={event => setDurationUnit(event.target.value)} aria-label='Duration unit'>
-                                                {getDurationUnitOptions(contractFamily, proposalContractType).map(unit => <option key={unit.value} value={unit.value}>{unit.label}</option>)}
+                                <label className='dtrader-field dtrader-field--stake'><span>Stake</span><div className='dtrader-input-with-suffix'><input type='number' min='0.35' step='0.01' value={stake} onChange={event => { setStake(event.target.value); stopLiveProposal(); }} /><span>USD</span></div></label>
+                                <label className='dtrader-field dtrader-field--duration'>
+                                    <span className='dtrader-field--duration__label'>Duration</span>
+                                    <div className={`dtrader-input-with-suffix${isDigitContract ? ' dtrader-digit-duration' : ''}`}>
+                                        {isDigitContract ? (
+                                            <select value={duration} onChange={event => handleDurationChange(event.target.value)} aria-label='Select number of ticks'>
+                                                {Array.from({ length: 10 }, (_, index) => String(index + 1)).map(ticks => <option key={ticks} value={ticks}>{ticks} {ticks === '1' ? 'tick' : 'ticks'}</option>)}
                                             </select>
+                                        ) : (
+                                            <>
+                                                <input type='number' min='1' max={isAccumulator ? ACCUMULATOR_MAX_TICKS : undefined} step='1' value={duration} onChange={event => handleDurationChange(event.target.value)} />
+                                                {isAccumulator ? <span>Ticks</span> : (
+                                                    <select value={durationUnit} onChange={event => setDurationUnit(event.target.value)} aria-label='Duration unit'>
+                                                        {getDurationUnitOptions(contractFamily, proposalContractType).map(unit => <option key={unit.value} value={unit.value}>{unit.label}</option>)}
+                                                    </select>
+                                                )}
+                                            </>
                                         )}
                                     </div>
                                     {isAccumulator && <small className='dtrader-field__hint'>Tick-based duration · maximum 230 ticks</small>}
@@ -711,7 +767,7 @@ const DTraderPage = () => {
                             {!isAccumulator && (
                                 <div className={`dtrader-buy-row ${outcomeLabels.length === 1 ? 'is-single' : ''}`}>
                                     {outcomeLabels.map((label, index) => (
-                                        <button key={label} type='button' className={`dtrader-button ${index % 2 ? 'dtrader-button--outcome-secondary' : 'dtrader-button--outcome-primary'}`} disabled title='Trading is disabled in this preview'>{label}</button>
+                                        <button key={label} type='button' className={`dtrader-button ${index % 2 ? 'dtrader-button--outcome-secondary' : 'dtrader-button--outcome-primary'}`} disabled title='Trading is disabled in this preview'>{isDigitContract && <DigitOutcomeIcon label={label} />}<span>{label}</span></button>
                                     ))}
                                 </div>
                             )}

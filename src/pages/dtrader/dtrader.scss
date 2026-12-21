@@ -465,3 +465,233 @@ body.theme--light .dtrader-page { --dt-area-start: #48c8be; --dt-area-end: #8553
 .dtrader-page .dtrader-market-chart-wrap.is-maximized { position: fixed; inset: 1rem; z-index: 10001; display: grid; align-content: center; padding: 2rem; background: var(--dt-surface); border: 1px solid var(--dt-border); border-radius: 1rem; box-shadow: 0 1rem 4rem rgb(0 0 0 / 35%); }
 .dtrader-page .dtrader-market-chart-wrap.is-maximized .dtrader-chart { height: min(78vh, 70rem); }
 @media (max-width:720px) { .dtrader-page .dtrader-chart-size-button { min-height: 2.5rem; padding: 0.3rem 0.4rem; font-size: 0.72rem; } }
+
+
+/* Mobile digit contracts follow the compact, dark DTrader reference layout. */
+.dtrader-page .dtrader-mobile-digit-contract { display: none; }
+.dtrader-page .dtrader-market-select__icon { display: none; }
+
+@media (max-width: 720px) {
+    .dtrader-page.is-digit-contract {
+        --dt-border: #292a2e;
+        --dt-surface: #17181c;
+        --dt-surface-soft: #141518;
+        --dt-text: #f2f2f4;
+        --dt-muted: #b2b3b7;
+        --dt-accent: #4eb8b7;
+        min-height: 100vh;
+        padding: 0.7rem 0.65rem 1.3rem;
+        color: #f2f2f4;
+        background: #101010;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-page__topline,
+    .dtrader-page.is-digit-contract > .dtrader-contract-picker,
+    .dtrader-page.is-digit-contract > .dtrader-notice { display: none; }
+
+    .dtrader-page.is-digit-contract .dtrader-workspace,
+    .dtrader-page.is-digit-contract .dtrader-market-column,
+    .dtrader-page.is-digit-contract .dtrader-ticket-column { gap: 0.45rem; }
+
+    .dtrader-page.is-digit-contract .dtrader-market-card.dtrader-market-data-card,
+    .dtrader-page.is-digit-contract .dtrader-ticket {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-market-data-card .dtrader-market-head {
+        gap: 0.6rem;
+        padding: 0.55rem 0.35rem 0;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-market-select {
+        display: flex;
+        min-width: 0;
+        flex: 1 1 auto;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.55rem 0.65rem;
+        border: 1px solid #1d1e22;
+        border-radius: 0.65rem;
+        color: #f2f2f4;
+        background: #17181d;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-market-select__icon {
+        display: grid;
+        flex: 0 0 2.5rem;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 0.18rem;
+        color: #87c6c5;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-market-select__icon > span {
+        padding: 0.14rem 0.18rem;
+        border-radius: 0.2rem;
+        color: #fff;
+        background: #101114;
+        font-size: 0.56rem;
+        font-weight: 800;
+        line-height: 1;
+        text-align: center;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-market-select__icon svg {
+        width: 1.4rem;
+        height: 1.4rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-width: 1.8;
+    }
+
+    .dtrader-page.is-digit-contract .dtrader-market-select__content { display: grid; min-width: 0; flex: 1 1 auto; }
+    .dtrader-page.is-digit-contract .dtrader-market-select__label { display: none; }
+    .dtrader-page.is-digit-contract .dtrader-market-select select {
+        width: 100%;
+        min-height: 2.25rem;
+        padding: 0 1.2rem 0 0;
+        border: 0;
+        color: #f5f5f6;
+        background: transparent;
+        font-size: 1rem;
+        font-weight: 750;
+        text-overflow: ellipsis;
+    }
+    .dtrader-page.is-digit-contract .dtrader-market-select option { color: #f5f5f6; background: #17181d; }
+    .dtrader-page.is-digit-contract .dtrader-feed-status { gap: 0.35rem; font-size: 0.62rem; letter-spacing: 0; }
+    .dtrader-page.is-digit-contract .dtrader-feed-status > span { width: 0.48rem; height: 0.48rem; }
+
+    .dtrader-page.is-digit-contract .dtrader-market-data-card .dtrader-price-summary {
+        align-items: center;
+        padding: 0.7rem 0.8rem 0.25rem;
+    }
+    .dtrader-page.is-digit-contract .dtrader-price-summary .dtrader-eyebrow { display: none; }
+    .dtrader-page.is-digit-contract .dtrader-price { color: #f5f5f6; font-size: 1.32rem; letter-spacing: -0.02em; }
+    .dtrader-page.is-digit-contract .dtrader-change { flex-direction: row; align-items: center; gap: 0.35rem; color: #c3c4c7; font-size: 0.86rem; }
+    .dtrader-page.is-digit-contract .dtrader-change small { font-size: 0.76rem; }
+    .dtrader-page.is-digit-contract .dtrader-change.is-up { color: #57bdbc; }
+    .dtrader-page.is-digit-contract .dtrader-change.is-down { color: #f04450; }
+    .dtrader-page.is-digit-contract .dtrader-change.is-down::after { color: #f04450; content: '▼'; font-size: 0.8rem; }
+    .dtrader-page.is-digit-contract .dtrader-change.is-up::after { color: #57bdbc; content: '▲'; font-size: 0.8rem; }
+
+    .dtrader-page.is-digit-contract .dtrader-digit-preview { padding: 0.6rem 0.7rem 0.9rem; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__head,
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__legend,
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__family,
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__note { display: none; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1rem 0.3rem;
+        max-width: 35rem;
+        margin: 0 auto;
+    }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__item { min-height: 4.25rem; padding: 0.05rem 0; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__circle {
+        width: clamp(3.15rem, 14vw, 4.5rem);
+        height: clamp(3.15rem, 14vw, 4.5rem);
+        margin-top: 0;
+        color: #f4f4f5;
+    }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__ring-track { stroke: #36373b; stroke-width: 8; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__ring-value { stroke-width: 8; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__circle.rank-most { --digit-ring-color: #4eb8b7; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__circle.rank-second-most { --digit-ring-color: #4f83f1; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__circle.rank-least { --digit-ring-color: #ef3f4b; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__circle.rank-second-least { --digit-ring-color: #eb9a3a; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__digit { font-size: 1.08rem; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__percentage { color: #c9c9cc; font-size: 0.76rem; font-weight: 550; }
+    .dtrader-page.is-digit-contract .dtrader-digit-preview__pointer {
+        top: auto;
+        bottom: -0.5rem;
+        border-top: 0;
+        border-right-width: 0.36rem;
+        border-bottom: 0.58rem solid #b6b7ba;
+        border-left-width: 0.36rem;
+        filter: none;
+    }
+    .dtrader-page.is-digit-contract .dtrader-market-data-card .dtrader-chart-footer { display: none; }
+
+    .dtrader-page.is-digit-contract .dtrader-ticket-column { gap: 0.25rem; }
+    .dtrader-page.is-digit-contract .dtrader-ticket { padding: 0.2rem 0.55rem 0.7rem; }
+    .dtrader-page.is-digit-contract .dtrader-ticket__heading { display: none; }
+    .dtrader-page.is-digit-contract .dtrader-ticket form { gap: 0.9rem; }
+    .dtrader-page.is-digit-contract .dtrader-mobile-digit-contract { display: grid; gap: 0.55rem; }
+    .dtrader-page.is-digit-contract .dtrader-mobile-digit-contract__select {
+        display: flex;
+        min-height: 3.4rem;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.4rem 0.6rem;
+        border: 1px solid #27282c;
+        border-radius: 0.45rem;
+        color: #f0f0f2;
+        background: #121316;
+    }
+    .dtrader-page.is-digit-contract .dtrader-digit-family-icons { display: flex; flex: 0 0 auto; align-items: center; gap: 0.35rem; }
+    .dtrader-page.is-digit-contract .dtrader-digit-family-icons svg { width: 1.25rem; height: 1.25rem; fill: currentColor; stroke: none; }
+    .dtrader-page.is-digit-contract .dtrader-digit-family-icon { flex: 0 0 2rem; width: 2rem; height: 2rem; }
+    .dtrader-page.is-digit-contract .dtrader-digit-family-icon--match { display: flex; align-items: center; color: #83bdbc; font-size: 1rem; font-weight: 800; }
+    .dtrader-page.is-digit-contract .dtrader-digit-family-icon.is-line-icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .dtrader-page.is-digit-contract .dtrader-mobile-digit-contract__select select {
+        width: 100%;
+        min-width: 0;
+        min-height: 2.45rem;
+        padding: 0 0.35rem;
+        border: 0;
+        color: #f2f2f4;
+        background: transparent;
+        font-size: 1rem;
+        font-weight: 750;
+    }
+    .dtrader-page.is-digit-contract .dtrader-mobile-digit-contract__select option { color: #f2f2f4; background: #17181d; }
+    .dtrader-page.is-digit-contract .dtrader-mobile-digit-contract__chevron { flex: 0 0 1.35rem; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+
+    .dtrader-page.is-digit-contract .dtrader-form-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+    .dtrader-page.is-digit-contract .dtrader-field--duration { order: 1; }
+    .dtrader-page.is-digit-contract .dtrader-field--stake { order: 2; }
+    .dtrader-page.is-digit-contract .dtrader-field--duration__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .dtrader-page.is-digit-contract .dtrader-digit-duration { height: 2.8rem; border: 0; overflow: visible; background: transparent; }
+    .dtrader-page.is-digit-contract .dtrader-digit-duration select {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        padding: 0 1.4rem 0 0;
+        border: 0;
+        color: #f2f2f4;
+        background: transparent;
+        font-size: 1rem;
+        font-weight: 650;
+    }
+    .dtrader-page.is-digit-contract .dtrader-field--stake > span { color: #c5c5c8; font-size: 0.9rem; font-weight: 500; text-align: right; }
+    .dtrader-page.is-digit-contract .dtrader-field--stake .dtrader-input-with-suffix { height: 2.8rem; border: 0; background: transparent; }
+    .dtrader-page.is-digit-contract .dtrader-field--stake input { color: #f2f2f4; font-size: 1rem; font-weight: 750; text-align: right; }
+    .dtrader-page.is-digit-contract .dtrader-field--stake .dtrader-input-with-suffix > span { padding: 0 0 0 0.35rem; color: #bdbdc1; background: transparent; font-size: 0.9rem; }
+
+    .dtrader-page.is-digit-contract .dtrader-ticket__preview-note { padding: 0.55rem 0.65rem; border: 1px solid #34302a; border-radius: 0.45rem; color: #d3c8a7; background: #1a1916; }
+    .dtrader-page.is-digit-contract .dtrader-ticket__preview-note p { font-size: 0.75rem; }
+    .dtrader-page.is-digit-contract .dtrader-ticket__preview-note > span { font-size: 1rem; }
+    .dtrader-page.is-digit-contract .dtrader-buy-row { gap: 0.35rem; }
+    .dtrader-page.is-digit-contract .dtrader-buy-row .dtrader-button {
+        display: flex;
+        min-height: 3.35rem;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        border-radius: 0.35rem;
+        font-size: 1rem;
+    }
+    .dtrader-page.is-digit-contract .dtrader-button--outcome-primary { color: #fff; background: #4db5b4; }
+    .dtrader-page.is-digit-contract .dtrader-button--outcome-secondary { color: #fff; background: #ed3d49; }
+    .dtrader-page.is-digit-contract .dtrader-buy-row .dtrader-button:disabled { opacity: 1; }
+    .dtrader-page.is-digit-contract .dtrader-buy-row .dtrader-button .is-even-icon,
+    .dtrader-page.is-digit-contract .dtrader-buy-row .dtrader-button .is-odd-icon { fill: currentColor; stroke: none; }
+    .dtrader-page.is-digit-contract .dtrader-buy-row .dtrader-button .is-line-icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+    .dtrader-page.is-digit-contract .dtrader-ticket-activity { border-color: #292a2e; }
+    .dtrader-page.is-digit-contract .dtrader-ticket-activity .dtrader-tabs button.is-active::after { background: #4eb8b7; }
+    .dtrader-page.is-digit-contract .dtrader-ticket__footer,
+    .dtrader-page.is-digit-contract .dtrader-security-note { display: none; }
+}
